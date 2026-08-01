@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.pnp
+
+# Builds
+dist/
+build/
+*.tsbuildinfo
+
+# Env & secrets
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Prisma
+backend/prisma/*.db
+backend/prisma/*.db-journal
+
+# Editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Vite / coverage
+frontend/coverage/
+*.tgz
