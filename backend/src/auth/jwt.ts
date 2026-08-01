@@ -1,0 +1,21 @@
+import jwt, { type SignOptions } from 'jsonwebtoken'
+import { config } from '../config.js'
+
+export interface JwtPayload {
+  sub: string
+  email: string
+  name: string
+  role: string
+}
+
+export function signToken(payload: JwtPayload): string {
+  return jwt.sign(payload, config.jwtSecret, { expiresIn: config.jwtExpiresIn as SignOptions['expiresIn'] })
+}
+
+export function verifyToken(token: string): JwtPayload | null {
+  try {
+    return jwt.verify(token, config.jwtSecret) as JwtPayload
+  } catch {
+    return null
+  }
+}
